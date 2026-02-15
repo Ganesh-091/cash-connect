@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Campus Cash Exchange</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+
+<body>
+    <div class="container container-dashboard">
+        <!-- Header -->
+        <div class="dashboard-header">
+            <div>
+                <h2>Hello, <span id="user-name">Student</span></h2>
+                <p class="text-muted">What would you like to do?</p>
+            </div>
+            <button id="logout-btn" class="btn btn-small">Logout</button>
+        </div>
+
+        <!-- Navigation / Actions -->
+        <div class="actions-grid">
+            <div class="action-card active" onclick="showSection('active-requests-section')">
+                <h3><i class="fas fa-list"></i> View Requests</h3>
+                <p class="text-muted" style="font-size:0.8rem;">Give cash to others</p>
+            </div>
+            <div class="action-card" onclick="showSection('request-cash-section')">
+                <h3><i class="fas fa-hand-holding-usd"></i> Request Cash</h3>
+                <p class="text-muted" style="font-size:0.8rem;">Get cash from others</p>
+            </div>
+            <div class="action-card" onclick="showSection('my-requests-section')">
+                <h3><i class="fas fa-list-alt"></i> My Status</h3>
+                <p class="text-muted" style="font-size:0.8rem;">Track your requests</p>
+            </div>
+            <div class="action-card" onclick="window.location.href='history.html'">
+                <h3><i class="fas fa-history"></i> History</h3>
+                <p class="text-muted" style="font-size:0.8rem;">Past transactions</p>
+            </div>
+        </div>
+
+        <!-- Section: Active Requests -->
+        <div id="active-requests-section" class="content-section">
+            <div class="section-title">
+                <h3>Active Requests</h3>
+                <span class="status-badge status-pending">Live</span>
+            </div>
+            <div id="active-requests-list">
+                <p class="text-muted text-center mt-2">Loading active requests...</p>
+            </div>
+        </div>
+
+        <!-- Section: Request Cash Form -->
+        <div id="request-cash-section" class="content-section hidden">
+            <div class="section-title">
+                <h3>Request Cash</h3>
+            </div>
+            <div class="auth-card">
+                <form id="request-form">
+                    <div class="form-group">
+                        <label for="req-amount">Amount Needed (₹)</label>
+                        <input type="number" id="req-amount" placeholder="e.g. 500" required min="1">
+                    </div>
+                    <div class="form-group">
+                        <label for="req-message">Message (Optional)</label>
+                        <textarea id="req-message" rows="3"
+                            placeholder="e.g. Need cash for canteen, will GPay"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Submit Request</button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Section: My Requests -->
+        <div id="my-requests-section" class="content-section hidden">
+            <div class="section-title">
+                <h3>My Requests</h3>
+            </div>
+            <div id="my-requests-list">
+                <p class="text-muted text-center mt-2">Loading your requests...</p>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- App Logic -->
+    <script type="module" src="app.js"></script>
+</body>
+
+</html>
